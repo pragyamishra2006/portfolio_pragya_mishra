@@ -148,7 +148,7 @@ export const SITE_CONFIG: SiteConfig = {
   hclPhotoAlt: 'Pragya Mishra at the HCLTech Campus Playlist event as a Campus Ambassador',
   gfgCertificateUrl: '/assets/aistudio/_170B8D5E-0EC5-410D-AC97-802548FA6ABF__3340a1ba.png',
   gfgCertificateAlt: 'GeeksforGeeks GfG 160 - 160 Days of Problem Solving certificate awarded to Pragya Mishra',
-  resumeUrl: '/assets/aistudio/Old_resume_76d06c8e.pdf',
+  resumeUrl: '/assets/aistudio/PRAGYA_MISHRA._76d06c8e.pdf',
   resumeFileName: 'Pragya_Mishra_Resume.pdf',
   contactFormEndpoint: 'https://formsubmit.co/ajax/pragya.mishra.0806@gmail.com',
   socials: {
