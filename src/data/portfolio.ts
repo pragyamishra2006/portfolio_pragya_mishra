@@ -74,6 +74,7 @@ export interface ProjectCaseStudy {
   techStack: string[];
   imageUrl?: string;
   imageAlt: string;
+  screenshotFrame?: boolean;
   artworkVariant?: 'averra' | 'intervora' | 'trustforge';
   githubUrl: string;
   liveDemoUrl: string;
@@ -394,8 +395,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Sentinel-2',
       'NDVI',
     ],
-    artworkVariant: 'averra',
-    imageAlt: 'Editorial illustration of satellite contours and agricultural parcels for Averra AI',
+    imageUrl: '/assets/aistudio/_F865FF17-B159-4370-B114-7C49B5834101__6e3f98c0.png',
+    screenshotFrame: true,
+    imageAlt: 'Averra AI sustainable agriculture and smart farming preview',
     githubUrl: 'https://github.com/pragyamishra2006/Averra-AI-Intelligent-Agriculture-Crop-Monitoring-Platform',
     liveDemoUrl: 'https://averra-ai-intelligent-agriculture-c.vercel.app/',
   },
@@ -443,8 +445,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'HuggingFace Embeddings',
       'Ollama',
     ],
-    artworkVariant: 'intervora',
-    imageAlt: 'Editorial illustration of semantic vector retrieval and interview flow for Intervora',
+    imageUrl: '/assets/aistudio/_8C23EE52-0950-44E4-8036-344C89128BDA__8b4bd6d5.png',
+    screenshotFrame: true,
+    imageAlt: 'Intervora AI-powered mock interview platform interface',
     githubUrl: 'https://github.com/pragyamishra2006/Intervora',
     liveDemoUrl: 'https://intervora.vercel.app/',
   },
@@ -484,8 +487,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Designed around clarity, transparency, and practical security checks',
     ],
     techStack: ['Python', 'AI Analysis', 'Authentication Security', 'REST APIs'],
-    artworkVariant: 'trustforge',
-    imageAlt: 'Editorial illustration of layered identity verification shields for TrustForge',
+    imageUrl: '/assets/aistudio/_8535905E-7D3D-42DB-9EC2-BDABE231FF5F__b2e18dae.png',
+    screenshotFrame: true,
+    imageAlt: 'TrustForge GitHub repository authenticity analyzer interface',
     githubUrl: 'https://github.com/pragyamishra2006/TrustForge-GitHub-Repository-Authenticity-Analyzer',
     liveDemoUrl: 'https://trust-forge-git-hub-repository-auth.vercel.app/',
   },
@@ -525,8 +529,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Actionable optimization strategies with clear engineering rationale',
     ],
     techStack: ['Python', 'Agentic AI', 'Generative AI', 'AWS', 'REST APIs'],
-    imageUrl: '/src/assets/images/finagent_warm_editorial_1797700178037.jpg',
-    imageAlt: 'Sculptural warm ceramic and terracotta illustration representing FinAgent cloud cost balance',
+    imageUrl: '/assets/aistudio/image_11f5b940.png',
+    screenshotFrame: true,
+    imageAlt: 'FinAgent AI cloud cost monitoring and FinOps dashboard interface',
     githubUrl: 'https://github.com/pragyamishra2006/FinAgent-AI-Powered-Cloud-Cost-Monitoring-Agent',
     liveDemoUrl: '',
   },

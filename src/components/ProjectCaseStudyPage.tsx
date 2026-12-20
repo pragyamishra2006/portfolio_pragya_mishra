@@ -125,22 +125,44 @@ export function ProjectCaseStudyPage({
         </header>
 
         {/* Hero Visual Showcase */}
-        <div className="rounded-[2rem] overflow-hidden border border-[#1d1714]/10 bg-[#f7ebde] shadow-[0_30px_70px_-30px_rgba(92,48,22,0.28)] aspect-[16/9]">
-          {project.artworkVariant ? (
-            <ProjectArtwork
-              variant={project.artworkVariant}
-              title={project.imageAlt}
-            />
-          ) : (
-            <ImageWithFallback
-              src={project.imageUrl || ''}
-              alt={project.imageAlt}
-              loading="eager"
-              fallbackLabel={project.name}
-              className="w-full h-full object-cover"
-            />
-          )}
-        </div>
+        {project.screenshotFrame ? (
+          <div className="rounded-[2rem] border border-[#1d1714]/10 bg-gradient-to-br from-[#f8eee3] via-[#f6e7d7] to-[#f1dcc6] p-4 sm:p-8 shadow-[0_30px_70px_-30px_rgba(92,48,22,0.28)]">
+            <div className="rounded-2xl overflow-hidden bg-white border border-[#1d1714]/10 shadow-[0_18px_40px_-22px_rgba(92,48,22,0.28)]">
+              <div className="flex items-center gap-1.5 px-4 py-2.5 bg-[#fcf6ef] border-b border-[#1d1714]/8">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#e3b8a6]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#ebd0b8]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#dfd5c9]" />
+                <span className="ml-2 text-xs font-mono text-[#7a685b] truncate">
+                  {project.name} · Preview
+                </span>
+              </div>
+              <ImageWithFallback
+                src={project.imageUrl || ''}
+                alt={project.imageAlt}
+                loading="eager"
+                fallbackLabel={project.name}
+                className="w-full h-auto block"
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="rounded-[2rem] overflow-hidden border border-[#1d1714]/10 bg-[#f7ebde] shadow-[0_30px_70px_-30px_rgba(92,48,22,0.28)] aspect-[16/9]">
+            {project.artworkVariant ? (
+              <ProjectArtwork
+                variant={project.artworkVariant}
+                title={project.imageAlt}
+              />
+            ) : (
+              <ImageWithFallback
+                src={project.imageUrl || ''}
+                alt={project.imageAlt}
+                loading="eager"
+                fallbackLabel={project.name}
+                className="w-full h-full object-cover"
+              />
+            )}
+          </div>
+        )}
 
         {/* Problem Statement & Solution Split */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8">

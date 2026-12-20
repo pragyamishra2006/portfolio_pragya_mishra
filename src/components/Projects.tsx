@@ -61,12 +61,37 @@ export function Projects({
                     reverse ? 'lg:order-2' : ''
                   }`}
                 >
-                  <div className="aspect-[16/10] lg:aspect-auto lg:h-full w-full overflow-hidden">
+                  <div
+                    className={
+                      project.screenshotFrame
+                        ? 'h-full w-full p-5 sm:p-8 flex items-center justify-center bg-gradient-to-br from-[#f8eee3] via-[#f6e7d7] to-[#f1dcc6]'
+                        : 'aspect-[16/10] lg:aspect-auto lg:h-full w-full overflow-hidden'
+                    }
+                  >
                     {project.artworkVariant ? (
                       <ProjectArtwork
                         variant={project.artworkVariant}
                         title={project.imageAlt}
                       />
+                    ) : project.screenshotFrame ? (
+                      <div className="w-full rounded-2xl overflow-hidden bg-white border border-[#1d1714]/10 shadow-[0_18px_40px_-20px_rgba(92,48,22,0.32)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.015]">
+                        <div className="flex items-center gap-1.5 px-3.5 py-2 bg-[#fcf6ef] border-b border-[#1d1714]/8">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#e3b8a6]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#ebd0b8]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#dfd5c9]" />
+                          <span className="ml-2 text-[11px] font-mono text-[#7a685b] truncate">
+                            {project.liveDemoUrl
+                              ? new URL(project.liveDemoUrl).host
+                              : `${project.name} · Preview`}
+                          </span>
+                        </div>
+                        <ImageWithFallback
+                          src={project.imageUrl || ''}
+                          alt={project.imageAlt}
+                          fallbackLabel={project.name}
+                          className="w-full h-auto block"
+                        />
+                      </div>
                     ) : (
                       <ImageWithFallback
                         src={project.imageUrl || ''}

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Code2,
@@ -25,6 +25,54 @@ interface HeroProps {
   onUnconfiguredLink: (label: string, hint: string) => void;
 }
 
+const TYPING_PHRASES = [
+  'Pragya Mishra',
+  'a Problem Solver',
+  'a Software Developer',
+  'an AI & ML Enthusiast',
+  'an Agentic AI Builder',
+];
+
+function useTypewriter(phrases: string[]) {
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [charCount, setCharCount] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setCharCount(phrases[0].length);
+      return;
+    }
+
+    const current = phrases[phraseIndex];
+    let delay = isDeleting ? 48 : 85;
+
+    if (!isDeleting && charCount === current.length) {
+      delay = 1600;
+    } else if (isDeleting && charCount === 0) {
+      delay = 360;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (!isDeleting && charCount === current.length) {
+        setIsDeleting(true);
+      } else if (isDeleting && charCount === 0) {
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % phrases.length);
+      } else {
+        setCharCount((prev) => prev + (isDeleting ? -1 : 1));
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [charCount, isDeleting, phraseIndex, phrases]);
+
+  return phrases[phraseIndex].slice(0, charCount);
+}
+
 export function Hero({
   onExploreWork,
   onDownloadResume,
@@ -32,6 +80,7 @@ export function Hero({
   onContactClick,
   onUnconfiguredLink,
 }: HeroProps) {
+  const typedText = useTypewriter(TYPING_PHRASES);
   const sectionRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -91,12 +140,24 @@ export function Hero({
               </div>
             </div>
 
-            <h1 className="font-display text-[2.65rem] sm:text-6xl lg:text-[4.15rem] font-bold tracking-[-0.03em] text-[#1d1714] leading-[1.03]">
-              {SITE_CONFIG.heroHeadingLead}{' '}
-              <span className="text-[#c44a22]">
-                {SITE_CONFIG.heroHeadingAccent}
-              </span>
-            </h1>
+            <div className="space-y-3">
+              <h1 className="font-display text-[2.6rem] sm:text-[3.4rem] lg:text-[3.55rem] xl:text-[4rem] font-bold tracking-[-0.03em] text-[#1d1714] leading-[1.08]">
+                <span className="block">Hello, I&apos;m</span>
+                <span
+                  aria-live="polite"
+                  className="block text-[#c44a22] min-h-[2.2em] lg:min-h-[2.2em]"
+                >
+                  {typedText}
+                  <span
+                    aria-hidden="true"
+                    className="animate-cursor-blink inline-block w-[3px] sm:w-[4px] h-[0.84em] bg-[#c44a22] ml-1 align-[-0.08em] rounded-full"
+                  />
+                </span>
+              </h1>
+              <p className="font-display text-lg sm:text-xl font-medium text-[#3f352e]">
+                {SITE_CONFIG.heroHeadingLead} {SITE_CONFIG.heroHeadingAccent}
+              </p>
+            </div>
 
             <p className="text-base sm:text-lg text-[#5b4e45] leading-relaxed max-w-[50ch]">
               {SITE_CONFIG.heroSubtitle}
